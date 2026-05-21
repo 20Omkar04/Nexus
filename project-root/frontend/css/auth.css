@@ -1,0 +1,98 @@
+/* ── Auth Pages ─────────────────────────────────────────────── */
+
+.auth-logo {
+  text-align:center;
+  margin-bottom:2rem;
+}
+.auth-logo-icon {
+  font-size:2.5rem;
+  color:var(--teal);
+  display:block;
+  margin-bottom:0.5rem;
+}
+.auth-logo-text {
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+}
+
+.auth-title {
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  margin-bottom:0.4rem;
+}
+.auth-sub { font-size:0.875rem; color:var(--txt-2); margin-bottom:2rem; }
+
+.auth-footer {
+  text-align:center;
+  margin-top:1.5rem;
+  font-size:0.85rem;
+  color:var(--txt-3);
+}
+.auth-footer a { color:var(--teal); }
+
+.divider {
+  display:flex; align-items:center; gap:1rem;
+  color:var(--txt-3); font-size:0.75rem;
+  margin:1.25rem 0;
+}
+.divider::before, .divider::after {
+  content:''; flex:1;
+  height:1px; background:var(--border);
+}
+
+/* API Setup page */
+.setup-steps {
+  display:flex; gap:0.5rem;
+  margin-bottom:2rem;
+}
+.step-dot {
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--border-2);
+  transition:background var(--t);
+}
+.step-dot.active { background:var(--teal); box-shadow:0 0 8px var(--teal); }
+.step-dot.done   { background:rgba(45,212,191,0.4); }
+
+.setup-section {
+  display:none;
+  animation:fadeSlide 0.3s ease both;
+}
+.setup-section.active { display:block; }
+
+.setup-section-title {
+  font-size:0.7rem; font-weight:500;
+  color:var(--teal); text-transform:uppercase;
+  letter-spacing:0.1em; margin-bottom:1.25rem;
+}
+
+.key-group {
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.25rem;
+  margin-bottom:0.75rem;
+}
+.key-group-label {
+  font-size:0.8rem; font-weight:500;
+  color:var(--amber); margin-bottom:0.75rem;
+  display:flex; align-items:center; gap:0.5rem;
+}
+
+.skip-link {
+  text-align:center; margin-top:1rem;
+  font-size:0.8rem; color:var(--txt-3);
+}
+.skip-link a { color:var(--txt-2); text-decoration:underline; }
+
+/* Password strength bar */
+.password-strength {
+  height:3px; border-radius:2px;
+  background:var(--border);
+  margin-top:0.5rem; overflow:hidden;
+}
+.password-strength-bar {
+  height:100%; border-radius:2px;
+  transition:width 0.3s ease, background 0.3s ease;
+  width:0%;
+}

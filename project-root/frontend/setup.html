@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>API Setup — Nexus</title>
+  <link rel="stylesheet" href="./css/global.css"/>
+  <link rel="stylesheet" href="./css/auth.css"/>
+</head>
+<body>
+  <div class="aurora-bg">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+  </div>
+
+  <nav class="nav glass">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">◈</span><span class="brand-name">Nexus</span>
+    </a>
+  </nav>
+
+  <main class="page-shell" style="padding-top:5rem;">
+    <div class="card" style="max-width:520px;">
+      <div class="auth-logo">
+        <span class="auth-logo-icon">🔑</span>
+        <span class="auth-logo-text">Connect Your Services</span>
+      </div>
+      <p class="auth-sub">
+        Your keys stay in your browser — never sent to our servers.
+        Supabase URL and Anon Key are required to get started.
+      </p>
+
+      <!-- Step dots -->
+      <div class="setup-steps" id="step-dots"></div>
+
+      <div id="alert" class="alert"></div>
+
+      <!-- Section 0: Database (required) -->
+      <div class="setup-section active" id="section-0">
+        <div class="setup-section-title">① Required — Database</div>
+
+        <div class="key-group">
+          <div class="key-group-label">🗄️ Supabase
+            <a href="https://supabase.com/dashboard" target="_blank" style="font-size:.7rem;color:var(--teal);font-weight:400;">Get keys →</a>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="supabase_url">Project URL</label>
+            <input class="form-input" type="url" id="supabase_url" placeholder="https://xxx.supabase.co"/>
+            <span class="form-hint">Settings → API → Project URL</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="supabase_anon_key">Anon Key</label>
+            <input class="form-input" type="password" id="supabase_anon_key" placeholder="eyJhbGci…"/>
+            <span class="form-hint">Settings → API → anon public key</span>
+          </div>
+        </div>
+
+        <div class="key-group">
+          <div class="key-group-label">📊 Turso (Optional — analytics)
+            <a href="https://app.turso.tech" target="_blank" style="font-size:.7rem;color:var(--teal);font-weight:400;">Get keys →</a>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="turso_url">Database URL</label>
+            <input class="form-input" type="text" id="turso_url" placeholder="libsql://xxx.turso.io"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="turso_token">Auth Token</label>
+            <input class="form-input" type="password" id="turso_token" placeholder="eyJhbGci…"/>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="width:100%;" onclick="nextSection(0)">Next →</button>
+      </div>
+
+      <!-- Section 1: LLM Providers -->
+      <div class="setup-section" id="section-1">
+        <div class="setup-section-title">② LLM Providers — at least one recommended</div>
+
+        <div class="key-group">
+          <div class="key-group-label">🥇 OpenRouter (Primary)
+            <a href="https://openrouter.ai/keys" target="_blank" style="font-size:.7rem;color:var(--teal);font-weight:400;">Get key →</a>
+          </div>
+          <div class="form-group">
+            <input class="form-input" type="password" id="openrouter_key" placeholder="sk-or-v1-…"/>
+            <span class="form-hint">Supports 200+ models. Free credits available.</span>
+          </div>
+        </div>
+
+        <div class="key-group">
+          <div class="key-group-label">🥈 Google Gemini (Secondary)
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" style="font-size:.7rem;color:var(--teal);font-weight:400;">Get key →</a>
+          </div>
+          <div class="form-group">
+            <input class="form-input" type="password" id="gemini_key" placeholder="AIza…"/>
+            <span class="form-hint">Free tier: 15 req/min on Gemini Flash</span>
+          </div>
+        </div>
+
+        <div class="key-group">
+          <div class="key-group-label">🥉 HuggingFace (Fallback)
+            <a href="https://huggingface.co/settings/tokens" target="_blank" style="font-size:.7rem;color:var(--teal);font-weight:400;">Get token →</a>
+          </div>
+          <div class="form-group">
+            <input class="form-input" type="password" id="hf_token" placeholder="hf_…"/>
+            <span class="form-hint">Uses Mistral-7B-Instruct as last resort</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:.75rem;">
+          <button class="btn-ghost" style="flex:1;" onclick="prevSection(1)">← Back</button>
+          <button class="btn-primary" style="flex:2;" onclick="nextSection(1)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Section 2: Personalization -->
+      <div class="setup-section" id="section-2">
+        <div class="setup-section-title">③ Personalization</div>
+
+        <div class="key-group">
+          <div class="key-group-label">🎵 Calming Content (Crisis moments)</div>
+          <div class="form-group">
+            <label class="form-label" for="calming_video_url">Favourite calming video URL</label>
+            <input class="form-input" type="url" id="calming_video_url" placeholder="https://www.youtube.com/watch?v=…"/>
+            <span class="form-hint">Shown automatically if crisis keywords are detected</span>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="save-btn" style="width:100%;" onclick="saveAndContinue()">
+          Save &amp; Continue
+        </button>
+        <div class="skip-link">
+          <a href="login.html">Skip for now — set up later in Settings</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { saveKey, getKey } from './js/config.js';
+
+    const SECTIONS = 3;
+
+    // Populate saved values
+    const ALL_IDS = ['supabase_url','supabase_anon_key','turso_url','turso_token',
+                     'openrouter_key','gemini_key','hf_token','calming_video_url'];
+    ALL_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = getKey(id) || '';
+    });
+
+    // Build step dots
+    const dotsEl = document.getElementById('step-dots');
+    for (let i = 0; i < SECTIONS; i++) {
+      const d = document.createElement('div');
+      d.className = 'step-dot' + (i === 0 ? ' active' : '');
+      d.id = `dot-${i}`;
+      dotsEl.appendChild(d);
+    }
+
+    let currentSection = 0;
+
+    window.nextSection = function(from) {
+      if (from === 0) {
+        const url = document.getElementById('supabase_url').value.trim();
+        const key = document.getElementById('supabase_anon_key').value.trim();
+        if (!url || !key) {
+          showAlert('Supabase URL and Anon Key are required.', 'warning'); return;
+        }
+        saveSection(from);
+      } else {
+        saveSection(from);
+      }
+      goTo(from + 1);
+    };
+
+    window.prevSection = function(from) { goTo(from - 1); };
+
+    function goTo(idx) {
+      document.querySelectorAll('.setup-section').forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.step-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === idx);
+        d.classList.toggle('done', i < idx);
+      });
+      currentSection = idx;
+    }
+
+    function saveSection(idx) {
+      const ids = [
+        ['supabase_url','supabase_anon_key','turso_url','turso_token'],
+        ['openrouter_key','gemini_key','hf_token'],
+        ['calming_video_url'],
+      ][idx] || [];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) saveKey(id, el.value.trim());
+      });
+    }
+
+    window.saveAndContinue = function() {
+      saveSection(2);
+      showAlert('All keys saved in your browser!', 'info');
+      setTimeout(() => window.location.href = 'login.html', 1200);
+    };
+
+    function showAlert(msg, type) {
+      const el = document.getElementById('alert');
+      el.textContent = msg; el.className = `alert alert-${type} visible`;
+    }
+  </script>
+</body>
+</html>
