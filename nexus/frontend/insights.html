@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Weekly Insights — Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#07090f;--surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.07);
+      --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.13);
+      --teal:#2dd4bf;--teal-dim:rgba(45,212,191,0.12);--teal-glow:0 0 40px rgba(45,212,191,0.2);
+      --amber:#f59e0b;--rose:#fb7185;--rose-dim:rgba(251,113,133,0.12);
+      --txt1:#eef2f7;--txt2:#8fa3b8;--txt3:#3d4f63;
+      --r:12px;--rlg:20px;--rxl:28px;
+      --t:0.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:16px;-webkit-font-smoothing:antialiased}
+    body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt1);min-height:100vh}
+    button,input,textarea{font-family:inherit}
+
+    .aurora-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.28}
+    .aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18;animation:drift 22s ease-in-out infinite alternate}
+    .a1{width:700px;height:500px;background:radial-gradient(ellipse,#2dd4bf,transparent 70%);top:-10%;left:-15%}
+    .a2{width:500px;height:500px;background:radial-gradient(ellipse,#6366f1,transparent 70%);bottom:-20%;right:-10%;animation-duration:19s;animation-delay:-7s}
+    @keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(30px,-25px)}}
+
+    .shell{position:relative;z-index:1;display:grid;grid-template-columns:240px 1fr;grid-template-rows:60px 1fr;min-height:100vh}
+
+    .sidebar{grid-row:1/-1;background:rgba(7,9,15,0.85);backdrop-filter:blur(24px);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1.25rem 0;position:sticky;top:0;height:100vh}
+    .sidebar-logo{display:flex;align-items:center;gap:8px;padding:0 1.1rem 1.25rem;border-bottom:1px solid var(--border);margin-bottom:.75rem}
+    .brand-icon{color:var(--teal);font-size:1.2rem}
+    .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem}
+    .sidebar-nav{flex:1;padding:0 .6rem}
+    .nav-item{display:flex;align-items:center;gap:.7rem;padding:.65rem .85rem;border-radius:var(--r);font-size:.87rem;color:var(--txt2);cursor:pointer;transition:all var(--t);margin-bottom:.15rem}
+    .nav-item:hover{background:var(--surface2);color:var(--txt1)}
+    .nav-item.active{background:var(--teal-dim);color:var(--teal)}
+    .nav-item-icon{font-size:.95rem;width:18px;text-align:center}
+
+    .topbar{grid-column:2;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;border-bottom:1px solid var(--border);background:rgba(7,9,15,0.6);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+    .topbar-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem}
+    .btn-ghost-sm{padding:.4rem .9rem;background:transparent;color:var(--txt3);border:1px solid var(--border2);border-radius:var(--r);font-size:.78rem;cursor:pointer;transition:all var(--t)}
+    .btn-ghost-sm:hover{color:var(--txt1);background:var(--surface2)}
+
+    .main{grid-column:2;overflow-y:auto;padding:1.5rem}
+
+    /* Metric cards */
+    .metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .metric-card{background:rgba(13,20,32,0.55);backdrop-filter:blur(24px);border:1px solid var(--border2);border-radius:var(--rlg);padding:1.4rem;text-align:center;transition:transform var(--t)}
+    .metric-card:hover{transform:translateY(-3px)}
+    .metric-val{font-family:'Cormorant Garamond',serif;font-size:2.3rem;color:var(--teal);line-height:1;margin-bottom:.35rem}
+    .metric-label{font-size:.7rem;color:var(--txt3);text-transform:uppercase;letter-spacing:.08em}
+    .metric-sub{font-size:.78rem;color:var(--txt2);margin-top:.3rem}
+
+    /* Score ring */
+    .score-section{background:rgba(13,20,32,0.55);backdrop-filter:blur(24px);border:1px solid var(--border2);border-radius:var(--rlg);padding:1.5rem;text-align:center;margin-bottom:1.5rem}
+    .score-section h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:.25rem}
+    .score-section p{font-size:.84rem;color:var(--txt2);margin-bottom:1.25rem;line-height:1.6}
+    .ring-wrap{position:relative;width:140px;height:140px;margin:0 auto}
+    .ring-svg{transform:rotate(-90deg)}
+    .ring-track{fill:none;stroke:var(--surface2);stroke-width:11}
+    .ring-bar{fill:none;stroke:var(--teal);stroke-width:11;stroke-linecap:round;stroke-dasharray:345;stroke-dashoffset:345;transition:stroke-dashoffset 1.3s cubic-bezier(0.4,0,0.2,1)}
+    .ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ring-score{font-family:'Cormorant Garamond',serif;font-size:2rem}
+    .ring-text{font-size:.7rem;color:var(--txt3);text-transform:uppercase;letter-spacing:.07em}
+    .score-explain{margin-top:1.25rem;font-size:.82rem;color:var(--txt2);line-height:1.7;text-align:left;background:var(--surface);border-radius:var(--r);padding:1rem}
+    .score-explain strong{color:var(--teal)}
+
+    /* Surveys */
+    .section-card{background:rgba(13,20,32,0.55);backdrop-filter:blur(24px);border:1px solid var(--border2);border-radius:var(--rlg);padding:1.5rem;margin-bottom:1.5rem}
+    .section-card h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:1rem}
+    .survey-item{display:flex;justify-content:space-between;align-items:center;padding:.75rem;background:var(--surface);border-radius:var(--r);border:1px solid var(--border);margin-bottom:.6rem}
+    .survey-date{font-size:.78rem;color:var(--txt3)}
+    .survey-notes{font-size:.84rem;color:var(--txt2);margin-top:.2rem}
+    .survey-scores{display:flex;gap:.6rem;flex-shrink:0;margin-left:1rem}
+    .score-pill{padding:.3rem .6rem;border-radius:100px;font-size:.8rem;background:var(--teal-dim);color:var(--teal)}
+
+    /* Reflection */
+    .form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:var(--r);padding:.7rem 1rem;color:var(--txt1);font-size:.875rem;transition:border-color var(--t)}
+    .form-input:focus{outline:none;border-color:var(--teal)}
+    .form-input::placeholder{color:var(--txt3)}
+    textarea.form-input{resize:vertical;min-height:100px;line-height:1.6}
+    .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:.6rem 1.4rem;background:var(--teal);color:#07090f;border:none;border-radius:var(--r);font-size:.875rem;font-weight:500;cursor:pointer;transition:all var(--t);margin-top:.75rem}
+    .btn-primary:hover{background:#14b8a6;box-shadow:var(--teal-glow)}
+    .alert{padding:.8rem 1rem;border-radius:var(--r);font-size:.875rem;display:none;border-left:3px solid transparent;margin-top:.75rem}
+    .alert.visible{display:block}
+    .alert-info{background:var(--teal-dim);border-color:var(--teal);color:#99f6e4}
+    .alert-warn{background:rgba(245,158,11,0.12);border-color:var(--amber);color:#fde68a}
+    .alert-danger{background:var(--rose-dim);border-color:var(--rose);color:#fda4af}
+
+    @media(max-width:720px){
+      .shell{grid-template-columns:1fr}
+      .sidebar{display:none}
+      .topbar{grid-column:1}
+      .main{grid-column:1}
+    }
+  </style>
+</head>
+<body>
+<div class="aurora-bg"><div class="aurora a1"></div><div class="aurora a2"></div></div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">Nexus</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item" onclick="window.location.href='dashboard.html'">
+        <span class="nav-item-icon">💬</span> Chat with Sage
+      </div>
+      <div class="nav-item" onclick="window.location.href='dashboard.html#checkin'">
+        <span class="nav-item-icon">🌿</span> Daily Check-in
+      </div>
+      <div class="nav-item active">
+        <span class="nav-item-icon">📊</span> Weekly Insights
+      </div>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <span class="topbar-title">Weekly Insights</span>
+    <button class="btn-ghost-sm" onclick="loadInsights()">↻ Refresh</button>
+  </header>
+
+  <main class="main">
+    <!-- Metric cards -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val" id="mv-score">—</div>
+        <div class="metric-label">Success Score</div>
+        <div class="metric-sub">Composite · 0 to 100</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="mv-tv">—</div>
+        <div class="metric-label">Trigger Velocity</div>
+        <div class="metric-sub">Craving score / active day (7d)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="mv-ie">—</div>
+        <div class="metric-label">Intervention Efficacy</div>
+        <div class="metric-sub">Mood improvement rate</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="mv-days">—</div>
+        <div class="metric-label">Active Days</div>
+        <div class="metric-sub">Total check-ins logged</div>
+      </div>
+    </div>
+
+    <!-- Score ring -->
+    <div class="score-section">
+      <h3>Your Success Score</h3>
+      <p>A composite of your mood trends, craving intensity, confidence, and consistency over 30 days.</p>
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120" width="140" height="140">
+          <circle class="ring-track" cx="60" cy="60" r="55"/>
+          <circle class="ring-bar" id="ring-bar" cx="60" cy="60" r="55"/>
+        </svg>
+        <div class="ring-label">
+          <span class="ring-score" id="ring-score">0</span>
+          <span class="ring-text">/ 100</span>
+        </div>
+      </div>
+      <div class="score-explain" id="score-explain">
+        Complete your first daily check-in to see your score.
+      </div>
+    </div>
+
+    <!-- Recent check-ins -->
+    <div class="section-card">
+      <h3>Recent Check-ins</h3>
+      <div id="surveys-list"><p style="color:var(--txt3);font-size:.875rem">Loading…</p></div>
+    </div>
+
+    <!-- Reflection analysis -->
+    <div class="section-card">
+      <h3>Reflection Analysis</h3>
+      <p style="font-size:.84rem;color:var(--txt2);margin-bottom:1rem;line-height:1.6">
+        Write about your week. Your text is sent to the local backend for keyword pattern analysis — no AI reads it for training.
+      </p>
+      <textarea class="form-input" id="reflection-input" placeholder="What went well this week? What was difficult? Any cravings or triggers you noticed…"></textarea>
+      <button class="btn-primary" onclick="analyseReflection()">Analyse Patterns</button>
+      <div id="reflection-result" class="alert"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const API = 'http://localhost:8000';
+const CIRC = 2 * Math.PI * 55; // ~345.6
+
+function getSurveys() {
+  return JSON.parse(localStorage.getItem('nexus_surveys') || '[]');
+}
+
+function computeMetrics(surveys) {
+  if (!surveys.length) return {score:0, tv:0, ie:0, days:0, explain:''};
+
+  const now = Date.now();
+  const recent7 = surveys.filter(s => now - new Date(s.date) < 7*864e5);
+  const recent30 = surveys.filter(s => now - new Date(s.date) < 30*864e5);
+
+  // Active days (unique calendar days with check-ins, all time)
+  const daySet = new Set(surveys.map(s => s.date.slice(0,10)));
+  const activeDays = daySet.size;
+
+  // Trigger Velocity: avg craving score / unique active days in last 7d
+  const days7Set = new Set(recent7.map(s => s.date.slice(0,10)));
+  const tv = days7Set.size > 0
+    ? recent7.reduce((a,s) => a + s.craving, 0) / days7Set.size
+    : 0;
+
+  // Intervention Efficacy: if mood improved between consecutive check-ins
+  let improvements = 0, comparisons = 0;
+  for (let i = 1; i < recent30.length; i++) {
+    if (recent30[i].mood > recent30[i-1].mood) improvements++;
+    comparisons++;
+  }
+  const ie = comparisons > 0 ? improvements / comparisons : 0;
+
+  // Success Score (0–100)
+  // Components:
+  //  Mood component (avg mood / 5) * 30
+  //  Confidence component (avg conf / 5) * 25
+  //  Low-craving component (1 - avg_craving/5) * 25
+  //  Consistency (min(activeDays,30)/30) * 20
+  const avgMood = recent30.reduce((a,s) => a+s.mood,0) / (recent30.length||1);
+  const avgConf = recent30.reduce((a,s) => a+s.confidence,0) / (recent30.length||1);
+  const avgCrav = recent30.reduce((a,s) => a+s.craving,0) / (recent30.length||1);
+  const consistency = Math.min(activeDays, 30) / 30;
+
+  const score = Math.round(
+    (avgMood/5)*30 +
+    (avgConf/5)*25 +
+    (1 - avgCrav/5)*25 +
+    consistency*20
+  );
+
+  // Human-readable explain
+  const moodEmoji = avgMood >= 4 ? '😊' : avgMood >= 3 ? '🙂' : '😔';
+  const cravEmoji = avgCrav <= 2 ? '✅' : avgCrav <= 3 ? '⚠️' : '🔥';
+  const explain = `
+    ${moodEmoji} <strong>Average mood:</strong> ${avgMood.toFixed(1)}/5 &nbsp;·&nbsp;
+    ${cravEmoji} <strong>Average craving:</strong> ${avgCrav.toFixed(1)}/5<br/>
+    💪 <strong>Confidence:</strong> ${avgConf.toFixed(1)}/5 &nbsp;·&nbsp;
+    📅 <strong>Consistency:</strong> ${Math.round(consistency*100)}% of 30-day window<br/>
+    📈 <strong>Mood trend:</strong> ${comparisons > 0 ? Math.round(ie*100)+'% of check-ins show improvement' : 'Not enough data yet'}
+    ${score >= 70 ? '<br/>🌟 <strong>You\'re doing great — keep this momentum!</strong>' :
+      score >= 50 ? '<br/>🙏 <strong>Steady progress. Every check-in is a win.</strong>' :
+      '<br/>💙 <strong>It\'s okay to be in a hard place. Sage is here with you.</strong>'}
+  `;
+
+  return {score, tv: parseFloat(tv.toFixed(2)), ie, days: activeDays, explain};
+}
+
+function loadInsights() {
+  const surveys = getSurveys();
+  const m = computeMetrics(surveys);
+
+  document.getElementById('mv-score').textContent = m.score;
+  document.getElementById('mv-tv').textContent = m.tv;
+  document.getElementById('mv-ie').textContent = m.days > 1 ? Math.round(m.ie*100)+'%' : '—';
+  document.getElementById('mv-days').textContent = m.days;
+  document.getElementById('ring-score').textContent = m.score;
+  document.getElementById('score-explain').innerHTML = m.days > 0 ? m.explain : 'Complete your first daily check-in to see your score.';
+
+  // Animate ring
+  const bar = document.getElementById('ring-bar');
+  bar.style.strokeDasharray = CIRC;
+  bar.style.strokeDashoffset = CIRC - (m.score / 100) * CIRC;
+
+  // Survey list
+  const el = document.getElementById('surveys-list');
+  if (!surveys.length) {
+    el.innerHTML = '<p style="color:var(--txt3);font-size:.875rem">No check-ins yet — head to <a href="dashboard.html" style="color:var(--teal)">Dashboard → Daily Check-in</a>.</p>';
+    return;
+  }
+  el.innerHTML = [...surveys].reverse().slice(0,10).map(s => {
+    const moodEmojis = ['','😰','😔','😐','🙂','😊'];
+    const cravEmojis = ['','✅','😌','😬','😤','🔥'];
+    const confEmojis = ['','💔','😞','🙏','💪','🌟'];
+    return `
+      <div class="survey-item">
+        <div>
+          <div class="survey-date">${new Date(s.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${new Date(s.date).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>
+          ${s.notes ? `<div class="survey-notes">${s.notes.slice(0,80)}${s.notes.length>80?'…':''}</div>` : ''}
+        </div>
+        <div class="survey-scores">
+          <span class="score-pill" title="Mood">${moodEmojis[s.mood]}</span>
+          <span class="score-pill" title="Craving">${cravEmojis[s.craving]}</span>
+          <span class="score-pill" title="Confidence">${confEmojis[s.confidence]}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function analyseReflection() {
+  const text = document.getElementById('reflection-input').value.trim();
+  const resEl = document.getElementById('reflection-result');
+  if (text.split(' ').length < 8) {
+    resEl.textContent = 'Please write at least 8 words for a meaningful analysis.';
+    resEl.className = 'alert alert-warn visible';
+    return;
+  }
+  resEl.textContent = 'Analysing patterns…';
+  resEl.className = 'alert alert-info visible';
+  try {
+    const r = await fetch(`${API}/api/metrics/analyse-text`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({open_ended_responses:[text]}),
+    });
+    if (!r.ok) throw new Error('Backend error');
+    const d = await r.json();
+    const a = d.analysis;
+    const tone = a.avg_sentiment > 0.05 ? '😊 Positive' : a.avg_sentiment < -0.05 ? '😔 Heavy' : '😐 Neutral';
+    resEl.innerHTML = `
+      <strong>Tone:</strong> ${tone} (${a.avg_sentiment.toFixed(2)}) &nbsp;·&nbsp;
+      <strong>Trigger words:</strong> ${a.total_trigger_hits} &nbsp;·&nbsp;
+      <strong>Positive signals:</strong> ${a.positive_signals} &nbsp;·&nbsp;
+      <strong>Negative signals:</strong> ${a.negative_signals}
+    `;
+    resEl.className = 'alert alert-info visible';
+  } catch(e) {
+    resEl.textContent = 'Could not reach backend — make sure the server is running.';
+    resEl.className = 'alert alert-warn visible';
+  }
+}
+
+loadInsights();
+</script>
+</body>
+</html>
