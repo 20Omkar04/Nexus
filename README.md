@@ -1,4 +1,4 @@
-# Nexus — Recovery Companion
+# Nexus: Recovery Companion
 
 A private, compassionate AI recovery companion. No accounts, no cloud auth — everything stays in your browser.
 
@@ -18,7 +18,7 @@ nexus/
 
 ## Quick Start
 
-### 1 — Backend
+### 1: Backend
 
 ```bash
 cd backend
@@ -34,7 +34,7 @@ cp .env.example .env
 uvicorn main:app --reload --port 8000
 ```
 
-### 2 — Frontend
+### 2: Frontend
 
 Open `frontend/index.html` in your browser.  
 Or serve it with any static server:
@@ -45,7 +45,7 @@ python -m http.server 3000
 # Open http://localhost:3000
 ```
 
-### 3 — Get an API key (free)
+### 3: Get an API key (free)
 
 **OpenRouter** (recommended): https://openrouter.ai/keys  
 Free credits included. Uses `mistralai/mistral-7b-instruct`.
